@@ -201,6 +201,14 @@ HTML_TEMPLATE = """
             color: var(--accent-brown);
             font-weight: 600;
             margin-right: 0.5rem;
+            display: inline-block;
+            margin-bottom: 0.25rem;
+        }
+
+        .topic-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
         }
 
         .form-group {
@@ -225,6 +233,30 @@ HTML_TEMPLATE = """
 
         .form-control:focus {
             outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .tab-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-family: inherit;
+        }
+
+        .tab-btn.active {
+            background: var(--accent-blue);
+            color: white;
             border-color: var(--accent-blue);
         }
 
@@ -266,15 +298,35 @@ HTML_TEMPLATE = """
                 <span class="tag">Inštitút psychológie, sociálnej práce a spirituality</span>
                 <h1>Psychológia komunikácie a cesta k emocionálnej zrelosti</h1>
                 <p>Odborné workshopy pre pedagogické kolektívy a firmy spolu so sociálno-psychologickým výcvikom pre žiakov 2. stupňa ZŠ a študentov SŠ. Pod vedením <strong>ThLic. PhDr. Mária Andrea Tolnayová, PhD.</strong></p>
-                <div style="display: flex; gap: 1rem;">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                     <a href="#workshopy" class="btn-primary">Ponuka workshopov a výcvikov</a>
                     <a href="#letak" class="btn-outline">Tlačový leták a e-maily</a>
                 </div>
             </div>
             <div class="hero-image">
-                <img src="/IMG-20261207-WA0001.jpg" alt="Mária Andrea Tolnayová">
+                <img src="/IMG-20261207-WA0001.jpg" alt="Mária Andrea Tolnayová" onerror="this.style.display='none'">
             </div>
         </section>
+
+        <!-- STATS / OVERVIEW BAR -->
+        <div class="card" style="padding: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; text-align: center;">
+            <div>
+                <span class="tag">Odborný základ</span>
+                <strong>Psychológia, Etika, Sociálna práca, Psychoterapia, Teológia</strong>
+            </div>
+            <div>
+                <span class="tag">Workshop pre dospelých</span>
+                <strong>3 hodiny · 12 tém</strong>
+            </div>
+            <div>
+                <span class="tag">Výcvik pre mládež</span>
+                <strong>10 hodín · 10 tém</strong>
+            </div>
+            <div>
+                <span class="tag">Pôsobenie</span>
+                <strong>Košice a celé Slovensko</strong>
+            </div>
+        </div>
 
         <!-- WORKSHOPS -->
         <section id="workshopy" class="card">
@@ -282,30 +334,70 @@ HTML_TEMPLATE = """
             <h2 class="section-title">Komunikácia – základný pracovný nástroj</h2>
             <p style="color: var(--text-muted); margin-bottom: 2rem;">Prakticky zameraný psychologický workshop podľa overenej lektorskej prezentácie. Posilňuje zdravú tímovú atmosféru, zvládanie náročných rozhovorov, empatiu a prevenciu konfliktov na pracovisku.</p>
             
-            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 1.5rem; border-radius: 6px; margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 1.5rem; border-radius: 6px; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
-                    <strong>3-hodinový workshop</strong>
-                    <div style="font-size: 0.9rem; color: var(--text-muted);">Pedagogický kolektív / firemný tím</div>
+                    <strong>3-hodinový interaktívny workshop</strong>
+                    <div style="font-size: 0.9rem; color: var(--text-muted);">Pedagogický zbor / firemný kolektív</div>
                 </div>
                 <div style="text-align: right;">
-                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-blue);">Školy: 500 € – 650 € | Firmy: 600 € – 750 €</div>
+                    <div style="font-size: 1.3rem; font-weight: 700; color: var(--accent-blue);">Školy: 500 € – 650 € | Firmy: 600 € – 750 €</div>
                 </div>
             </div>
 
-            <h3 class="serif" style="margin-top: 2rem;">Témy workshopu:</h3>
+            <h3 class="serif" style="margin-top: 2rem;">Obsah kurzu a témy:</h3>
             <div class="topics-grid">
-                <div class="topic-item"><span>01.</span> Základné princípy komunikácie</div>
-                <div class="topic-item"><span>02.</span> Druhy komunikácie</div>
-                <div class="topic-item"><span>03.</span> Klamy, ilúzie</div>
-                <div class="topic-item"><span>04.</span> Chyby v sociálnej komunikácii</div>
-                <div class="topic-item"><span>05.</span> Emočná inteligencia</div>
-                <div class="topic-item"><span>06.</span> Empatia</div>
-                <div class="topic-item"><span>07.</span> Riešenie konfliktov</div>
-                <div class="topic-item"><span>08.</span> Transakčná analýza</div>
-                <div class="topic-item"><span>09.</span> Asertivita</div>
-                <div class="topic-item"><span>10.</span> Pracovný protokol</div>
-                <div class="topic-item"><span>11.</span> Pracovný rozhovor</div>
-                <div class="topic-item"><span>12.</span> Telefonovanie</div>
+                <div class="topic-item">
+                    <span>01. Základné princípy komunikácie</span>
+                    <div class="topic-desc">Pochopenie mechanizmu prenosu informácií a vzťahovej roviny každého rozhovoru.</div>
+                </div>
+                <div class="topic-item">
+                    <span>02. Druhy komunikácie</span>
+                    <div class="topic-desc">Verbálna, neverbálna a paraverbálna zložka prejavu v každej dennej praxi.</div>
+                </div>
+                <div class="topic-item">
+                    <span>03. Klamy, ilúzie</span>
+                    <div class="topic-desc">Skreslenia vnímania, domnienky a nevedomé očakávania v pracovných vzťahoch.</div>
+                </div>
+                <div class="topic-item">
+                    <span>04. Chyby v sociálnej komunikácii</span>
+                    <div class="topic-desc">Rozpoznanie bariér, ktoré brzdia spoluprácu a vyvolávajú nedorozumenia.</div>
+                </div>
+                <div class="topic-item">
+                    <span>05. Emočná inteligencia</span>
+                    <div class="topic-desc">Práca s vlastnými emóciami a regulácia napätia v náročných situáciách.</div>
+                </div>
+                <div class="topic-item">
+                    <span>06. Empatia</span>
+                    <div class="topic-desc">Schopnosť vnímať perspektívu kolegu, žiaka či klienta bez straty hraníc.</div>
+                </div>
+                <div class="topic-item">
+                    <span>07. Riešenie konfliktov</span>
+                    <div class="topic-desc">Konštruktívne postupy premeny konfliktu na vecnú dohodu a rešpekt.</div>
+                </div>
+                <div class="topic-item">
+                    <span>08. Transakčná analýza</span>
+                    <div class="topic-desc">Stavy ja (Rodič – Dospelý – Dieťa) a dynamika komunikácie v kolektíve.</div>
+                </div>
+                <div class="topic-item">
+                    <span>09. Asertivita</span>
+                    <div class="topic-desc">Sebavedomé, slušné a jasné vyjadrenie postoju bez agresie či manipulácie.</div>
+                </div>
+                <div class="topic-item">
+                    <span>10. Pracovný protokol</span>
+                    <div class="topic-desc">Kultúra vystupovania, etika pracovného kontaktu a profesijná úroveň.</div>
+                </div>
+                <div class="topic-item">
+                    <span>11. Pracovný rozhovor</span>
+                    <div class="topic-desc">Príprava, štruktúra a vedenie hodnotiacich, poradenských či náročných rozhovorov.</div>
+                </div>
+                <div class="topic-item">
+                    <span>12. Telefonovanie</span>
+                    <div class="topic-desc">Zásady efektívneho a kultivovaného telefonického kontaktu s rodičmi či klientmi.</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <a href="#objednavka" class="btn-primary">Objednať workshop pre školu / firmu</a>
             </div>
         </section>
 
@@ -315,7 +407,7 @@ HTML_TEMPLATE = """
             <h2 class="section-title">Cesta k emocionálnej zrelosti</h2>
             <p style="color: var(--text-muted); margin-bottom: 2rem;">Skupinový sociálno-psychologický výcvik zameraný na sebapoznanie, formovanie charakteru, zdravé vzťahy a odolnosť mladých ľudí v období dospievania.</p>
 
-            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 1.5rem; border-radius: 6px; margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 1.5rem; border-radius: 6px; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
                 <div>
                     <strong>10-hodinový sociálno-psychologický výcvik</strong>
                     <div style="font-size: 0.9rem; color: var(--text-muted);">V cene je zahrnuté cestovné, pracovné zošity pre frekventantov a pomôcky.</div>
@@ -326,20 +418,55 @@ HTML_TEMPLATE = """
             </div>
 
             <div style="margin-bottom: 2rem; text-align: center;">
-                <img src="/IMG-20261207-WA0002.jpg" alt="Cesta k emocionálnej zrelosti - obálka" style="max-width: 300px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <img src="/IMG-20261207-WA0002.jpg" alt="Cesta k emocionálnej zrelosti - obálka" style="max-width: 280px; border-radius: 6px; border: 1px solid var(--border-color);" onerror="this.style.display='none'">
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Obr. 1 – Pracovný zošit k sociálno-psychologickému výcviku Cesta k emocionálnej zrelosti</div>
             </div>
 
             <div class="topics-grid">
-                <div class="topic-item"><span>01.</span> Odkiaľ idem a kam smerujem</div>
-                <div class="topic-item"><span>02.</span> Závislosť od rodičov verzus osamostatňovanie</div>
-                <div class="topic-item"><span>03.</span> Partnerské vzťahy</div>
-                <div class="topic-item"><span>04.</span> Socializácia</div>
-                <div class="topic-item"><span>05.</span> Ja ako budúci rodič</div>
-                <div class="topic-item"><span>06.</span> Riešenie konfliktov</div>
-                <div class="topic-item"><span>07.</span> Konformita verzus zostať sám sebou</div>
-                <div class="topic-item"><span>08.</span> Vydržať bolesť, strach a nežičlivosť osudu</div>
-                <div class="topic-item"><span>09.</span> Sympatia a súcit</div>
-                <div class="topic-item"><span>10.</span> Radosť z darovania bez reciprocity</div>
+                <div class="topic-item">
+                    <span>01. Odkiaľ idem a kam smerujem</span>
+                    <div class="topic-desc">Identita, vlastné korene, osobné hodnoty a zmysluplné životné smerovanie.</div>
+                </div>
+                <div class="topic-item">
+                    <span>02. Závislosť od rodičov verzus osamostatňowanie</span>
+                    <div class="topic-desc">Zdravé dospievanie, preberanie zodpovednosti a úcta v rodinných väzbách.</div>
+                </div>
+                <div class="topic-item">
+                    <span>03. Partnerské vzťahy</span>
+                    <div class="topic-desc">Pochopenie blízkosti, dôvery, hraníc a zodpovednosti v prvých láskach.</div>
+                </div>
+                <div class="topic-item">
+                    <span>04. Socializácia</span>
+                    <div class="topic-desc">Začlenenie sa do kolektívu, spolupráca, prijatie odlišnosti a priateľstvo.</div>
+                </div>
+                <div class="topic-item">
+                    <span>05. Ja ako budúci rodič</span>
+                    <div class="topic-desc">Reflexívny pohľad na budúcu rolu v rodine a odovzdávanie životných hodnôt.</div>
+                </div>
+                <div class="topic-item">
+                    <span>06. Riešenie konfliktov</span>
+                    <div class="topic-desc">Nácvik nenásilnej komunikácie a hľadania riešení medzi rovesníkmi.</div>
+                </div>
+                <div class="topic-item">
+                    <span>07. Konformita verzus zostať sám sebou</span>
+                    <div class="topic-desc">Odolnosť voči tlaku skupiny a odvaha stáť si za vlastným presvedčením.</div>
+                </div>
+                <div class="topic-item">
+                    <span>08. Vydržať bolesť, strach a nežičlivosť osudu</span>
+                    <div class="topic-desc">Vnútorná sila, práca s ťažkými životnými situáciami a nádej.</div>
+                </div>
+                <div class="topic-item">
+                    <span>09. Sympatia a súcit</span>
+                    <div class="topic-desc">Prehlbovanie vnímavosti k potrebám druhých ľudí a prekonávanie ľahostajnosti.</div>
+                </div>
+                <div class="topic-item">
+                    <span>10. Radosť z darovania bez reciprocity</span>
+                    <div class="topic-desc">Nezištnosť, služba a vnútorné naplnenie z nepodmieneného dobra.</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="#objednavka" class="btn-primary">Objednať výcvik pre triedu / školu</a>
             </div>
         </section>
 
@@ -353,8 +480,12 @@ HTML_TEMPLATE = """
                 <div><strong>Inštitucionálne zázemie:</strong> Inštitút psychológie, sociálnej práce a spirituality</div>
             </div>
             <h3 class="serif" style="margin-bottom: 1rem;">Osvedčenie a oprávnenie:</h3>
+            <p style="color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem;">
+                Pedagogicko-psychologická poradňa pre predškolské zariadenia a základné školy, Košice – absolvovanie inštruktážneho seminára programu <em>Cesta k emocionálnej zrelosti</em> (šk. rok 1999 / 2000) a peer programu prevencie závislostí; potvrdenie vydané dňa 1. 6. 2005.
+            </p>
             <div style="text-align: center;">
-                <img src="/IMG-20261207-WA0000.jpg" alt="Potvrdenie" style="max-width: 400px; border-radius: 6px; border: 1px solid var(--border-color);">
+                <img src="/IMG-20261207-WA0000.jpg" alt="Potvrdenie" style="max-width: 400px; border-radius: 6px; border: 1px solid var(--border-color);" onerror="this.style.display='none'">
+                <div style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.5rem;">Obr. 2 – Potvrdenie o oprávnení realizovať skupinový program Cesta k emocionálnej zrelosti</div>
             </div>
         </section>
 
@@ -363,13 +494,23 @@ HTML_TEMPLATE = """
             <span class="tag">Tlačový A4 leták a e-mailová ponuka</span>
             <h2 class="section-title">Stiahnite si podklady</h2>
             <p style="color: var(--text-muted); margin-bottom: 2rem;">Doplňte svoje kontaktné údaje a jedným kliknutím si vytlačte alebo uložte PDF leták pre školy a firmy, prípadne skopírujte hotový e-mail na rozposlanie.</p>
-            <button onclick="window.print();" class="btn-primary">🖨️ Vytlačiť / Uložiť ako PDF (A4)</button>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('komplet')">Kompletný leták</button>
+                <button class="tab-btn" onclick="switchTab('skoly')">Verzia pre školy</button>
+                <button class="tab-btn" onclick="switchTab('firmy')">Verzia pre firmy</button>
+            </div>
+
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+                <button onclick="window.print();" class="btn-primary">🖨️ Vytlačiť / Uložiť ako PDF (A4)</button>
+            </div>
         </section>
 
         <!-- ORDER FORM -->
         <section id="objednavka" class="card">
             <span class="tag">Objednávka a dopyt termínu</span>
             <h2 class="section-title">Rezervácia workshopu alebo výcviku</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Vyberte si požadovaný program a pripravte štruktúrujový dopyt pre <strong>ThLic. PhDr. Mária Andrea Tolnayová, PhD.</strong> Termín, časový rozvrh aj prípadné zameranie na konkrétne témy prispôsobíme potrebám Vášho kolektívu alebo triedy.</p>
             
             {% with messages = get_flashed_messages() %}
               {% if messages %}
@@ -385,7 +526,7 @@ HTML_TEMPLATE = """
                         <div class="form-group">
                             <label>Vybraný program</label>
                             <select name="program" class="form-control">
-                                <option>Komunikácia – základný pracovný nástroj (Školy: 500 € – 650 € | Firmy: 600 € – 750 €)</option>
+                                <option>Komunikácia – základný pracovný nástroj (Pre školy: 500 € – 650 € | Pre firmy: 600 € – 750 €)</option>
                                 <option>Cesta k emocionálnej zrelosti (Výcvik ZŠ/SŠ: 500 €)</option>
                             </select>
                         </div>
@@ -409,7 +550,7 @@ HTML_TEMPLATE = """
                         </div>
                         <div class="form-group">
                             <label>Počet účastníkov / doplňujúce požiadavky</label>
-                            <textarea name="poznamka" class="form-control" rows="3" placeholder="Približný počet pedagógov..."></textarea>
+                            <textarea name="poznamka" class="form-control" rows="3" placeholder="Približný počet pedagógov, zamestnancov alebo žiakov..."></textarea>
                         </div>
                     </div>
                 </div>
@@ -423,14 +564,21 @@ HTML_TEMPLATE = """
             <strong>Inštitút psychológie, sociálnej práce a spirituality</strong>
             <div style="font-size: 0.9rem; color: var(--text-muted);">ThLic. PhDr. Mária Andrea Tolnayová, PhD.</div>
         </div>
-        <nav style="display: flex; gap: 1.5rem;">
+        <nav style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
             <a href="#workshopy">Workshopy</a>
-            <a href="#vycvik">Výcvik</a>
-            <a href="#lektorka">Lektorka</a>
+            <a href="#vycvik">Cesta k emocionálnej zrelosti</a>
+            <a href="#letak">A4 Leták & E-maily</a>
             <a href="#objednavka">Objednávka</a>
         </nav>
     </footer>
 
+    <script>
+        function switchTab(type) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            // Tab switching logic can be extended here
+        }
+    </script>
 </body>
 </html>
 """
@@ -442,7 +590,7 @@ def index():
 @app.route('/objednat', methods=['POST'])
 def objednat():
     nazov = request.form.get('nazov')
-    flash(f'Ďakujeme za vašu objednávku pre {nazov}! Budeme vás čoskoro kontaktovať.')
+    flash(f'Ďakujeme za vašu objednávku/dopyt pre {nazov}! Budeme vás čoskoro kontaktovať.')
     return redirect(url_for('index') + '#objednavka')
 
 if __name__ == '__main__':
