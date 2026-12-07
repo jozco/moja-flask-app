@@ -1,6 +1,7 @@
-from flask import Flask, render_template_string, request, redirect, url_for, flash
+from flask import Flask, render_template_string, request, redirect, url_for, flash, send_from_directory
+import os
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='.', static_url_path='')
 app.secret_key = 'supersecretkey'
 
 HTML_TEMPLATE = """
@@ -263,7 +264,7 @@ HTML_TEMPLATE = """
         <section class="hero">
             <div class="hero-content">
                 <span class="tag">Inštitút psychológie, sociálnej práce a spirituality</span>
-                <h1>Psychológia komunikácie a cesta k emočnej zrelosti</h1>
+                <h1>Psychológia komunikácie a cesta k emocionálnej zrelosti</h1>
                 <p>Odborné workshopy pre pedagogické kolektívy a firmy spolu so sociálno-psychologickým výcvikom pre žiakov 2. stupňa ZŠ a študentov SŠ. Pod vedením <strong>ThLic. PhDr. Mária Andrea Tolnayová, PhD.</strong></p>
                 <div style="display: flex; gap: 1rem;">
                     <a href="#workshopy" class="btn-primary">Ponuka workshopov a výcvikov</a>
@@ -271,7 +272,7 @@ HTML_TEMPLATE = """
                 </div>
             </div>
             <div class="hero-image">
-                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80" alt="Mária Andrea Tolnayová">
+                <img src="/IMG-20261207-WA0001.jpg" alt="Mária Andrea Tolnayová">
             </div>
         </section>
 
@@ -287,7 +288,7 @@ HTML_TEMPLATE = """
                     <div style="font-size: 0.9rem; color: var(--text-muted);">Pedagogický kolektív / firemný tím</div>
                 </div>
                 <div style="text-align: right;">
-                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-blue);">500 € – 650 €</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-blue);">Školy: 500 € – 650 € | Firmy: 600 € – 750 €</div>
                 </div>
             </div>
 
@@ -311,7 +312,7 @@ HTML_TEMPLATE = """
         <!-- TRAINING ZŠ/SŠ -->
         <section id="vycvik" class="card">
             <span class="tag">Program 02 · Pre žiakov 2. stupňa ZŠ a študentov SŠ</span>
-            <h2 class="section-title">Cesta k emočnej zrelosti</h2>
+            <h2 class="section-title">Cesta k emocionálnej zrelosti</h2>
             <p style="color: var(--text-muted); margin-bottom: 2rem;">Skupinový sociálno-psychologický výcvik zameraný na sebapoznanie, formovanie charakteru, zdravé vzťahy a odolnosť mladých ľudí v období dospievania.</p>
 
             <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-color); padding: 1.5rem; border-radius: 6px; margin-bottom: 2rem;">
@@ -322,6 +323,10 @@ HTML_TEMPLATE = """
                 <div style="text-align: right;">
                     <div style="font-size: 1.5rem; font-weight: 700; color: var(--accent-blue);">500 €</div>
                 </div>
+            </div>
+
+            <div style="margin-bottom: 2rem; text-align: center;">
+                <img src="/IMG-20261207-WA0002.jpg" alt="Cesta k emocionálnej zrelosti - obálka" style="max-width: 300px; border-radius: 6px; border: 1px solid var(--border-color);">
             </div>
 
             <div class="topics-grid">
@@ -343,9 +348,13 @@ HTML_TEMPLATE = """
             <span class="tag">Odborný profil lektorky</span>
             <h2 class="section-title">ThLic. PhDr. Mária Andrea Tolnayová, PhD.</h2>
             <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Vzdelávacie aktivity Inštitútu spájajú odborné psychologické poznatky s hlbokým rešpektom k človeku, etickou kultúrou a dlhoročnou praxou v skupinovej práci s pedagógmi, pracovnými kolektívmi aj dospievajúcimi.</p>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--bg-color); padding: 1.5rem; border-radius: 6px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; background: var(--bg-color); padding: 1.5rem; border-radius: 6px; margin-bottom: 1.5rem;">
                 <div><strong>Vzdelanie a odbornosť:</strong> Psychológia, Etika, Sociálna práca, Psychoterapia, Teológia</div>
                 <div><strong>Inštitucionálne zázemie:</strong> Inštitút psychológie, sociálnej práce a spirituality</div>
+            </div>
+            <h3 class="serif" style="margin-bottom: 1rem;">Osvedčenie a oprávnenie:</h3>
+            <div style="text-align: center;">
+                <img src="/IMG-20261207-WA0000.jpg" alt="Potvrdenie" style="max-width: 400px; border-radius: 6px; border: 1px solid var(--border-color);">
             </div>
         </section>
 
@@ -376,8 +385,8 @@ HTML_TEMPLATE = """
                         <div class="form-group">
                             <label>Vybraný program</label>
                             <select name="program" class="form-control">
-                                <option>Komunikácia – základný pracovný nástroj (Školy: 500 € – 650 €)</option>
-                                <option>Cesta k emočnej zrelosti (Výcvik ZŠ/SŠ: 500 €)</option>
+                                <option>Komunikácia – základný pracovný nástroj (Školy: 500 € – 650 € | Firmy: 600 € – 750 €)</option>
+                                <option>Cesta k emocionálnej zrelosti (Výcvik ZŠ/SŠ: 500 €)</option>
                             </select>
                         </div>
                         <div class="form-group">
