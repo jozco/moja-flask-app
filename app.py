@@ -281,7 +281,10 @@ HTML_TEMPLATE = """
 <body>
 
     <header>
-        <a href="/" class="logo">Inštitút <span>psychológie</span></a>
+        <a href="/" class="logo" style="display: flex; align-items: center; gap: 0.75rem; text-decoration: none;">
+            <img src="/web-logo-institut-transparent-1200-0a21a2bb.png" alt="Inštitút logo" style="height: 48px; width: auto;">
+            <span style="font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: var(--text-main);">Inštitút <span>psychológie</span></span>
+        </a>
         <nav>
             <a href="#workshopy">Workshopy</a>
             <a href="#vycvik">Výcvik ZŠ / SŠ</a>
@@ -581,7 +584,7 @@ Tel: [Váš telefón]</textarea>
         <section id="objednavka" class="card">
             <span class="tag">Objednávka a dopyt termínu</span>
             <h2 class="section-title">Rezervácia workshopu alebo výcviku</h2>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Vyberte si požadovaný program a pripravte štruktúrujový dopyt pre <strong>ThLic. PhDr. Mária Andrea Tolnayová, PhD.</strong> Termín, časový rozvrh aj prípadné zameranie na konkrétne témy prispôsobíme potrebám Vášho kolektívu alebo triedy.</p>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Vyberte si požadovaný program a pripravte štruktúrovaný dopyt pre <strong>ThLic. PhDr. Mária Andrea Tolnayová, PhD.</strong> Termín, časový rozvrh aj prípadné zameranie na konkrétne témy prispôsobíme potrebám Vášho kolektívu alebo triedy.</p>
             
             {% with messages = get_flashed_messages() %}
               {% if messages %}
@@ -631,9 +634,12 @@ Tel: [Váš telefón]</textarea>
     </main>
 
     <footer>
-        <div>
-            <strong>Inštitút psychológie, sociálnej práce a spirituality</strong>
-            <div style="font-size: 0.9rem; color: var(--text-muted);">ThLic. PhDr. Mária Andrea Tolnayová, PhD.</div>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="/web-logo-institut-transparent-1200-0a21a2bb.png" alt="Inštitút logo" style="height: 40px; width: auto;">
+            <div>
+                <strong>Inštitút psychológie, sociálnej práce a spirituality</strong>
+                <div style="font-size: 0.9rem; color: var(--text-muted);">ThLic. PhDr. Mária Andrea Tolnayová, PhD.</div>
+            </div>
         </div>
         <nav style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
             <a href="#workshopy">Workshopy</a>
